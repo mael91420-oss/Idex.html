@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎲𝐂𝐑𝐄𝐀𝐓𝐄𝐔𝐑 𝐃𝐄 𝐒𝐔𝐏𝐏𝐎𝐑𝐓 𝐏𝐑𝐄𝐌𝐈𝐔𝐌🥇</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial;
+}
+
+/* 🔥 BACKGROUND OSAMU DAZAI STYLE */
+body{
+  color:white;
+  overflow-x:hidden;
+
+  background:
+  linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.9)),
+  url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee") no-repeat center/cover;
+}
+
+/* 🎭 OVERLAY ANIME */
+body::before{
+  content:"";
+  position:fixed;
+  width:100%;
+  height:100%;
+  background: radial-gradient(
+    circle at center,
+    rgba(0,150,255,0.08),
+    rgba(255,0,100,0.08),
+    rgba(0,0,0,0.95)
+  );
+  z-index:-1;
+}
+
+/* ⚡ LIGNES CINÉMATIQUES */
+body::after{
+  content:"";
+  position:fixed;
+  width:100%;
+  height:100%;
+  background: repeating-linear-gradient(
+    transparent,
+    transparent 2px,
+    rgba(255,255,255,0.02) 3px
+  );
+  pointer-events:none;
+}
+
+/* LAYOUT */
+.container{
+  max-width:1100px;
+  margin:40px auto;
+  display:flex;
+  gap:25px;
+  padding:10px;
+}
+
+/* BOX STYLE */
+.box,.side{
+  background: rgba(0,0,0,0.75);
+  padding:20px;
+  border-radius:15px;
+  border:1px solid rgba(0,255,150,0.3);
+  box-shadow:0 0 20px rgba(0,255,150,0.1);
+  backdrop-filter: blur(8px);
+}
+
+.box{flex:2}
+.side{flex:1}
+
+h2,h3{
+  text-align:center;
+  color:#00ffcc;
+  text-shadow:0 0 10px #00ffcc;
+}
+
+/* INPUTS */
+textarea,select,button{
+  width:100%;
+  margin-top:10px;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+}
+
+textarea{
+  height:160px;
+  background:#000;
+  color:#00ffcc;
+}
+
+/* BUTTONS */
+button{
+  cursor:pointer;
+  font-weight:bold;
+  color:white;
+  box-shadow:0 0 10px rgba(0,255,150,0.5);
+}
+
+.generate{background:#22c55e}
+.send{background:#ef4444}
+.copy{background:#f59e0b}
+.whatsapp{background:#25D366}
+.link{background:#2563eb}
+
+/* FOOTER */
+footer{
+  margin-top:40px;
+  text-align:center;
+  padding:20px;
+  opacity:0.9;
+  font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 AUDIO -->
+<audio id="music" loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-16.mp3">
+</audio>
+
+<div class="container">
+
+<!-- IA -->
+<div class="box">
+<h2>🎲𝐂𝐑𝐄𝐀𝐓𝐄𝐔𝐑 𝐃𝐄 𝐒𝐔𝐏𝐏𝐎𝐑𝐓 𝐏𝐑𝐄𝐌𝐈𝐔𝐌🥇</h2>
+
+<select id="lang">
+<option>Français</option>
+<option>Anglais</option>
+<option>Espagnol</option>
+<option>Portugais</option>
+</select>
+
+<textarea id="input" placeholder="Sujet..."></textarea>
+
+<button class="generate" onclick="generate()">⚡ Générer</button>
+
+<textarea id="out" placeholder="Résultat..."></textarea>
+
+<button class="copy" onclick="copySupport()">📋 Copier</button>
+
+<button class="send" onclick="sendNext()">📩 Email</button>
+
+<button class="whatsapp" onclick="sendWhatsApp()">📲 WhatsApp</button>
+
+<button onclick="playMusic()">🔊 Activer musique</button>
+</div>
+
+<!-- LIENS -->
+<div class="side">
+<h3>🔗 Accès rapide</h3>
+
+<button class="link" onclick="openLink('https://wa.me/923108743476')">
+📞 Mon numéro
+</button>
+
+<button class="link" onclick="openLink('https://chat.whatsapp.com/H8HlFm6AdK1KEy4ESjpSbT?mode=gi_t')">
+💬 Groupe officiel
+</button>
+
+<button class="link" onclick="openLink('https://whatsapp.com/channel/0029Vb7SUonEQIakXjOf7h3V')">
+📢 Chaîne officielle
+</button>
+
+</div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+
+🛠️ᴄʀᴇᴀᴛᴇᴅ ʙʏ ᴍʀ ᴅᴇᴠɪs ᴘʀɪᴍᴇᴇ👤
+
+<br><br>
+
+📞 Contact : https://wa.me/923108743476  
+<br>
+💬 𝐆𝐑𝐎𝐔𝐏 𝐎𝐅𝐅𝐂𝐈𝐄𝐋 : https://chat.whatsapp.com/H8HlFm6AdK1KEy4ESjpSbT  
+<br>
+📢 𝐂𝐇𝐀𝐈𝐍𝐄 𝐎𝐅𝐅𝐈𝐂𝐈𝐄𝐋 : https://whatsapp.com/channel/0029Vb7SUonEQIakXjOf7h3V  
+
+</footer>
+
+<script>
+
+// ⚠️ METS TA VRAIE CLÉ API ICI
+const API_KEY = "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";
+
+/* IA */
+async function generate(){
+  const text = document.getElementById("input").value;
+  const lang = document.getElementById("lang").value;
+
+  if(!text){
+    alert("Écris un sujet");
+    return;
+  }
+
+  document.getElementById("out").value = "⌚ Génération du support ⏳..";
+
+  const prompt = `
+Génère UN seul support.
+
+Format :
+Objet :
+Message :
+
+Sujet : ${text}
+Langue : ${lang}
+`;
+
+  try{
+    const res = await fetch("https://api.groq.com/openai/v1/chat/completions",{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json",
+        "Authorization":"Bearer "+API_KEY
+      },
+      body:JSON.stringify({
+        model:"llama-3.1-8b-instant",
+        messages:[{role:"user",content:prompt}]
+      })
+    });
+
+    const data = await res.json();
+
+    document.getElementById("out").value =
+    data?.choices?.[0]?.message?.content || "Erreur";
+
+  }catch{
+    document.getElementById("out").value = "Erreur API";
+  }
+}
+
+/* COPY */
+function copySupport(){
+  navigator.clipboard.writeText(document.getElementById("out").value);
+  alert("Copié !📓");
+}
+
+/* EMAIL */
+const emails = [
+"support@support.whatsapp.com",
+"support@whatsapp.com",
+"android@support.whatsapp.com",
+"business@support.whatsapp.com",
+"security@whatsapp.com"
+];
+
+let index = 0;
+
+function sendNext(){
+  const text = document.getElementById("out").value;
+
+  const email = emails[index];
+
+  window.location.href =
+  "mailto:"+email+"?subject=Support&body="+encodeURIComponent(text);
+
+  index = (index+1) % emails.length;
+}
+
+/* WHATSAPP */
+function sendWhatsApp(){
+  const text = document.getElementById("out").value;
+  window.open("https://wa.me/?text="+encodeURIComponent(text));
+}
+
+/* MUSIC */
+function playMusic(){
+  document.getElementById("music").play();
+}
+
+/* LINKS */
+function openLink(url){
+  window.open(url,"_blank");
+}
+
+</script>
+
+</body>
+</html>
